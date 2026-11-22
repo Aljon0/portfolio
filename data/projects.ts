@@ -10,7 +10,7 @@ const IMAGE_FILES: Readonly<Record<string, string>> = {
   shopsmart: "Shopsmart.png",
 };
 
-const entries: Omit<Project, "image">[] = [
+const entries: Omit<Project, "image" | "categoryIds">[] = [
   {
     id: "ai-workflow-automation-engine",
     title: "AI Workflow Automation Engine",
@@ -179,7 +179,21 @@ const entries: Omit<Project, "image">[] = [
   },
 ];
 
+/** Directory categories per project (ids from data/projectCategories.ts). The first is the main one. */
+const CATEGORY_IDS: Readonly<Record<string, string[]>> = {
+  "ai-workflow-automation-engine": ["ai", "fullstack"],
+  "ed3c-double-seven": ["fullstack", "interactive3d"],
+  "private-knowledge-base-ai": ["ai", "fullstack"],
+  "ai-eval-playground": ["ai"],
+  "ai-resume-builder": ["ai", "fullstack"],
+  shopsmart: ["fullstack"],
+};
+
 export const projects: Project[] = entries.map((entry) => {
   const file = IMAGE_FILES[entry.id];
-  return { ...entry, image: file ? encodeURI(`/projects/${file}`) : undefined };
+  return {
+    ...entry,
+    categoryIds: CATEGORY_IDS[entry.id] ?? [],
+    image: file ? encodeURI(`/projects/${file}`) : undefined,
+  };
 });

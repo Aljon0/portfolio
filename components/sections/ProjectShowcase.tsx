@@ -1,6 +1,7 @@
 "use client";
 
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, LayoutGrid } from "lucide-react";
+import dynamic from "next/dynamic";
 import {
   useCallback,
   useRef,
@@ -10,15 +11,17 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import { ProjectCard } from "@/components/projects/ProjectCard";
-import dynamic from "next/dynamic";
+import { Button } from "@/components/ui/Button";
 import { projects } from "@/data/projects";
 import { useInView } from "@/hooks/useInView";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useTheme } from "@/hooks/useTheme";
+import { projectsActions, useProjectsView } from "@/lib/projectsRoute";
 import { cn } from "@/lib/utils/cn";
 
-const ProjectModal = dynamic(() =>
-  import("@/components/projects/ProjectModal").then((module) => module.ProjectModal),
+// Loaded only when a visitor opens the archive or a project.
+const ProjectsOverlay = dynamic(() =>
+  import("@/components/projects/ProjectsOverlay").then((module) => module.ProjectsOverlay),
 );
 
 const LAST = projects.length - 1;
@@ -67,19 +70,17 @@ export function ProjectShowcase() {
   const [index, setIndex] = useState(0);
   const [dragPx, setDragPx] = useState(0);
   const [dragging, setDragging] = useState(false);
-  const [openId, setOpenId] = useState<string | null>(null);
 
   const stageRef = useRef<HTMLDivElement>(null);
   const movedRef = useRef(false);
 
+  const view = useProjectsView();
   const entered = useInView(stageRef, "0px 0px -15% 0px");
   const reducedMotion = useReducedMotion();
   const { theme } = useTheme();
 
   const goTo = useCallback((next: number) => setIndex(clamp(next, 0, LAST)), []);
-  const closeModal = useCallback(() => setOpenId(null), []);
 
-  const openProject = projects.find((project) => project.id === openId);
   const shift = clamp(dragPx / DRAG_PX_PER_CARD, -1, 1);
   const instant = reducedMotion || dragging;
   const reflect: CSSProperties =
@@ -175,7 +176,7 @@ export function ProjectShowcase() {
               project={project}
               index={i}
               active={i === index}
-              onClick={() => (i === index ? setOpenId(project.id) : goTo(i))}
+              onClick={() => (i === index ? projectsActions.openProject(project.id) : goTo(i))}
             />
           </div>
         ))}
@@ -232,9 +233,14 @@ export function ProjectShowcase() {
         </button>
       </div>
 
-      {openProject ? (
-        <ProjectModal key={openProject.id} project={openProject} onClose={closeModal} />
-      ) : null}
+      <div className="flex justify-center pt-2">
+        <Button variant="ghost" size="lg" onClick={() => projectsActions.openDirectory()}>
+          <LayoutGrid size={18} aria-hidden="true" />
+          Explore all projects
+        </Button>
+      </div>
+
+      {view.type !== "closed" ? <ProjectsOverlay view={view} /> : null}
     </div>
   );
 }

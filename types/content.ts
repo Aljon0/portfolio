@@ -32,6 +32,15 @@ export interface Project {
   category: string;
   image?: string;
   overview: string;
+  /** Directory categories this project appears in (ids from data/projectCategories.ts). */
+  categoryIds: string[];
+  /** Defaults to "completed". */
+  status?: ProjectStatus;
+  objective?: string;
+  /** Extra technical detail, shown under "Technical implementation". */
+  implementation?: string;
+  /** Extra screenshots for "Visual showcase" (paths under /public). */
+  showcase?: string[];
   problem?: string;
   solution?: string;
   features: string[];
@@ -91,3 +100,6 @@ export interface EducationItem {
   degree: string;
   period: string;
 }
+
+
+export type ProjectStatus = "in-the-works" | "on-the-roadmap" | "exploring" | "completed";
