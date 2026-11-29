@@ -8,6 +8,8 @@ const IMAGE_FILES: Readonly<Record<string, string>> = {
   "ai-eval-playground": "EvalPlayground.png",
   "ai-resume-builder": "AI-Resume Builder.webp",
   shopsmart: "Shopsmart.png",
+  aurel: "Aurel.png",
+  "form-01": "Form01.png",
 };
 
 const entries: Omit<Project, "image" | "categoryIds">[] = [
@@ -177,6 +179,62 @@ const entries: Omit<Project, "image" | "categoryIds">[] = [
     stack: ["React.js", "Tailwind CSS", "Firebase (Auth/Tracking)", "Stripe API"],
     liveUrl: "https://e-commerce-gkjf.onrender.com",
   },
+  {
+    id: "aurel",
+    title: "AUREL — Premium Automotive Concept",
+    category: "Brand & Web Design",
+    overview:
+      "An editorial-style digital showcase for AUREL, a fictional premium performance automotive brand featuring its original Concept One vehicle.",
+    problem:
+      "Automotive design concepts need more than static product images to communicate their identity, proportions, materials, and performance vision.",
+    solution:
+      "Created an immersive automotive brand experience that presents Concept One through cinematic imagery, editorial typography, interactive storytelling, and carefully structured product sections.",
+    features: [
+      "Premium automotive brand identity",
+      "Cinematic hero presentation",
+      "Interactive vehicle design showcase",
+      "Automotive silhouette and detailing sections",
+      "Performance specifications presentation",
+      "Multiple vehicle viewing angles",
+      "Editorial image gallery",
+      "Scroll-driven animations",
+      "Responsive design",
+    ],
+    architecture:
+      "A component-based frontend experience built around an editorial landing page, reusable content sections, and scroll-driven visual interactions.",
+    stack: ["Next.js", "React", "TypeScript", "GSAP"],
+    contribution:
+      "Designed and developed the complete frontend experience, including the fictional automotive brand presentation, vehicle showcase, visual storytelling, responsive layouts, and motion interactions.",
+    liveUrl: "https://aurel-liart.vercel.app/",
+  },
+  {
+    id: "form-01",
+    title: "FORM / 01 — Performance Sneaker Concept",
+    category: "Brand & Web Design",
+    overview:
+      "An editorial product showcase for FORM / 01, a fictional performance footwear brand introducing its original Meridian sneaker in three distinct colorways.",
+    problem:
+      "Product presentations often rely on basic product galleries that fail to communicate the design philosophy, construction details, materials, and visual identity of a product.",
+    solution:
+      "Developed a premium digital product experience that presents the Meridian sneaker through cinematic visuals, detailed design breakdowns, material showcases, and interactive colorway exploration.",
+    features: [
+      "Original sneaker brand concept",
+      "Cinematic product reveal",
+      "Interactive sneaker showcase",
+      "Silhouette and construction breakdown",
+      "Material and component presentation",
+      "Three product colorways: STONE, VOLT, and EARTH",
+      "Product design specifications",
+      "Interactive product navigation",
+      "Responsive editorial layouts",
+    ],
+    architecture:
+      "A component-based frontend product experience organized into visual storytelling sections, reusable product components, and interactive colorway presentations.",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "GSAP"],
+    contribution:
+      "Designed and developed the frontend product experience, including the fictional footwear brand presentation, sneaker showcase, material breakdowns, colorway sections, responsive layouts, and interactive navigation.",
+    liveUrl: "https://form-01-psi.vercel.app/",
+  },
 ];
 
 /** Directory categories per project (ids from data/projectCategories.ts). The first is the main one. */
@@ -187,6 +245,8 @@ const CATEGORY_IDS: Readonly<Record<string, string[]>> = {
   "ai-eval-playground": ["ai"],
   "ai-resume-builder": ["ai", "fullstack"],
   shopsmart: ["fullstack"],
+  aurel: ["brand"],
+  "form-01": ["brand"],
 };
 
 export const projects: Project[] = entries.map((entry) => {
